@@ -23,7 +23,7 @@ function renderKeGrid(data) {
         if (window.innerWidth < 768) {
             sortir = index % 2;
         } else {
-            sortir = index % 3;
+            sortir = index % 4;
         }
 
         let htmlMarkup = `
@@ -123,7 +123,7 @@ function createSkeleton(n) {
         if (window.innerWidth < 768) {
             sortir = i % 2;
         } else {
-            sortir = i % 3;
+            sortir = i % 4;
         }
 
         let createSkeleton = document.createElement(`div`);
