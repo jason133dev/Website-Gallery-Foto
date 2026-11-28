@@ -1,0 +1,35 @@
+// asset
+let system = document.querySelector(`.system`);
+let mainTextSystem = document.querySelector(`#main-text-system`);
+let textSystem1 = document.querySelector(`#text-system1`);
+let textSystem2 = document.querySelector(`#text-system2`);
+let systemBtn = document.querySelector(`#system-button`);
+
+// nontification check
+const notificationIsClick = localStorage.getItem('notificationIsClick');
+if (notificationIsClick === 'true') {
+    system.classList.add(`lightbox-hilang`);
+} else {
+    systemBtn.removeEventListener(`click`, reload);
+    system.classList.remove(`lightbox-hilang`);
+    mainTextSystem.innerHTML = `New Updates`;
+    textSystem1.innerHTML = `v1.0.0`;
+    textSystem1.style.fontFamily = `montserrat-regular`;
+    textSystem2.innerHTML = `Penambahan sistem pemberitahuan, thumbnail event, dan tata letak desktop baru telah dirilis.`;
+    systemBtn.innerHTML = `Ok`;
+
+    systemBtn.addEventListener(`click`, (e) => {
+        const localStorageNotif = localStorage.setItem('notificationIsClick', 'true');
+
+        systemBtn.addEventListener(`click`, reload);
+
+        system.classList.add(`lightbox-hilang`);
+        setTimeout(() => {
+            mainTextSystem.innerHTML = ``;
+            textSystem1.innerHTML = ``;
+            textSystem1.style.fontFamily = `montserrat-thin`;
+            textSystem2.innerHTML = ``;
+            systemBtn.innerHTML = `Muat Ulang`;
+        }, 1000);
+    });
+}

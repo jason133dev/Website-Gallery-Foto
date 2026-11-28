@@ -865,6 +865,10 @@ body {
         display: none;
     }
 
+    #column-4 {
+        display: none;
+    }
+
     .skeleton {
         border-radius: .3rem;
         margin-bottom: 0;

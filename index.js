@@ -149,10 +149,6 @@ document.addEventListener(`click`, (e) => {
         }
     }
 
-    if (e.target.matches('#system-button')) {
-        location.reload();
-    }
-
     // pakadi closest karena bisa return dataset, kalau contains hanya bernilai bolean
     let btnDownload = e.target.closest(`.download`);
     if (btnDownload) {
@@ -206,6 +202,12 @@ document.addEventListener(`click`, (e) => {
         console.log(`Link uplaod foto: https://drive.google.com/drive/folders/1FF5dbdUdc3c4Qk_EhERYrekGRMyXpTh3?usp=sharing`);
     }
 });
+
+// systemBtn
+const reload = (e) => {
+    location.reload();
+};
+systemBtn.addEventListener(`click`, reload);
 
 // disable tahan lama
 document.addEventListener('contextmenu', (e) => {
