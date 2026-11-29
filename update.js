@@ -10,13 +10,15 @@ const notificationIsClick = localStorage.getItem('notificationIsClick');
 if (notificationIsClick === 'true') {
     system.classList.add(`lightbox-hilang`);
 } else {
-    systemBtn.removeEventListener(`click`, reload);
-    system.classList.remove(`lightbox-hilang`);
-    mainTextSystem.innerHTML = `New Updates`;
-    textSystem1.innerHTML = `v1.0.0`;
-    textSystem1.style.fontFamily = `montserrat-regular`;
-    textSystem2.innerHTML = `Penambahan sistem pemberitahuan, thumbnail event, dan tata letak desktop baru dan perbaikan bug tampilan.`;
-    systemBtn.innerHTML = `Ok`;
+    setTimeout(() => {
+        systemBtn.removeEventListener(`click`, reload);
+        system.classList.remove(`lightbox-hilang`);
+        mainTextSystem.innerHTML = `New Updates`;
+        textSystem1.innerHTML = `v1.0.0`;
+        textSystem1.style.fontFamily = `montserrat-regular`;
+        textSystem2.innerHTML = `Penambahan sistem pemberitahuan, thumbnail event, dan tata letak desktop baru dan perbaikan bug tampilan.`;
+        systemBtn.innerHTML = `Ok`;
+}, 1000);
 
     systemBtn.addEventListener(`click`, (e) => {
         const localStorageNotif = localStorage.setItem('notificationIsClick', 'true');
