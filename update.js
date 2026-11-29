@@ -15,7 +15,7 @@ if (notificationIsClick === 'true') {
     mainTextSystem.innerHTML = `New Updates`;
     textSystem1.innerHTML = `v1.0.0`;
     textSystem1.style.fontFamily = `montserrat-regular`;
-    textSystem2.innerHTML = `Penambahan sistem pemberitahuan, thumbnail event, dan tata letak desktop baru telah dirilis.`;
+    textSystem2.innerHTML = `Penambahan sistem pemberitahuan, thumbnail event, dan tata letak desktop baru dan perbaikan bug tampilan.`;
     systemBtn.innerHTML = `Ok`;
 
     systemBtn.addEventListener(`click`, (e) => {
