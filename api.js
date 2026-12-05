@@ -1,8 +1,5 @@
 const apiURL = "https://script.google.com/macros/s/AKfycbyANl0BHN6CfUuB_Ztk5hB9iX3mM72WVvcy_4y04g9m6eAVqUm72dRfSu3JN2GhXrmu/exec";
 
-// asset
-let koleksi2 = document.querySelector('.koleksi');
-
 let halamanSekarang = 1;
 let totalHalaman = 1;
 let sedangLoad = false;
@@ -11,27 +8,20 @@ let timer24Jam = 24 * 60 * 60 * 1000;
 
 // pengcetak sesuai logic backend di bawah
 function renderKeGrid(data) {
-    let skeletons = koleksi2.querySelectorAll('.skeleton');
-    skeletons.forEach(skel => skel.remove());
+    let skeletons = document.querySelectorAll('.skeleton');
 
     let column = document.querySelectorAll(`.column`);
 
-    data.forEach((item, index) => {
-        const loadingStrategy = index < 6 ? 'eager' : 'lazy';
-        const priority = index < 3 ? 'high' : 'low';
+    let sortir;
+    const dataSementara = [[], [], [], []];
 
-        let sortir;
-        if (window.innerWidth < 768) {
-            sortir = index % 2;
-        } else {
-            sortir = index % 4;
-        }
+    data.forEach((item, index) => {
+        const priority = index < 3 ? 'high' : 'low';
 
         let htmlMarkup = `
             <div class="koleksi-img">
                 <img src="${item.url}" 
                      alt="${item.judul}" 
-                     loading="${loadingStrategy}" 
                      fetchpriority="${priority}"
                      data-judul="${item.judul}"
                      data-tanggal="${item.tanggal}" 
@@ -42,12 +32,25 @@ function renderKeGrid(data) {
                 </p>
             </div>
         `;
-        column[sortir].insertAdjacentHTML('beforeend', htmlMarkup);
+
+        if (window.innerWidth < 768) {
+            sortir = index % 2;
+        } else {
+            sortir = index % 4;
+        }
+
+        dataSementara[sortir].push(htmlMarkup);
+    });
+
+    skeletons.forEach(skel => skel.remove());
+
+    dataSementara.forEach((item, index) => {
+        column[index].insertAdjacentHTML('beforeend', item.join(''));
     });
 
     // Last updated
     let tanggalTerakhir = data[0].tanggal;
-    
+
     let pengubahTanggal = (tanggalTerakhir) => {
         let tanggalPisah = tanggalTerakhir.toLowerCase().split(" ");
         let tanggal = tanggalPisah[0];
@@ -103,9 +106,13 @@ function muatData(page) {
 
             // ditulis ulang lagi karena if yang di window.panggilData bersifat local
             if (halamanSekarang < totalHalaman) {
-                observer.observe(sentinel);
+                sentinels.forEach((item) => {
+                    observer.observe(item);
+                });
             } else {
-                observer.unobserve(sentinel);
+                sentinels.forEach((item) => {
+                    observer.unobserve(item);
+                });
             }
         } else {
             // reset jika sudah lebih dari 24 jam
@@ -140,9 +147,13 @@ window.panggilData = (responseApi) => {
         sedangLoad = false;
 
         if (halamanSekarang < totalHalaman) {
-            observer.observe(sentinel);
+            sentinels.forEach((item) => {
+                observer.observe(item);
+            });
         } else {
-            observer.unobserve(sentinel);
+            sentinels.forEach((item) => {
+                observer.unobserve(item);
+            });
         }
     } catch (error) {
         console.error("Gagal memproses data:", error);
@@ -151,7 +162,7 @@ window.panggilData = (responseApi) => {
 };
 
 // sentinel
-const sentinel = document.querySelector('#sentinel');
+const sentinels = document.querySelectorAll('.sentinels');
 
 function createSkeleton(n) {
     let column = document.querySelectorAll(`.column`);
@@ -175,7 +186,10 @@ const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting && !sedangLoad) {
             halamanSekarang++;
-            observer.unobserve(sentinel);
+
+            sentinels.forEach((item) => {
+                observer.unobserve(item);
+            });
 
             // generate skeleton
             createSkeleton(18);
@@ -184,11 +198,13 @@ const observer = new IntersectionObserver((entries) => {
             muatData(halamanSekarang);
         }
     });
+}, {
+    rootMargin: '0px 0px 500px 0px'
 });
 
 // pemicu awal load
 document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
-       muatData(1); 
-    }, 900);
-})
+        muatData(1);
+    }, 1000);
+});

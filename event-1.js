@@ -189,3 +189,8 @@ console.log(
     `%c Instagram: @zaxon_133`,
     'color: #edefef; font-weight: bold; font-size: 30px; padding: 0 25%; text-align: center;'
 );
+
+console.log(
+    `%c Github: https://github.com/jason133dev/Website-Gallery-Foto`,
+    'color: #edefef; font-weight: bold; font-size: 30px; padding: 0 25%; text-align: center;'
+);

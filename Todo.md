@@ -148,8 +148,17 @@
 
 ---
 
-## v.1.0.1 (06-10-2026)
+## v.1.0.0 (06-10-2026)
 - [x] Bug lenis
 
-## v.1.0.2 (23-10-2026)
-- [x] UI Video Update
+## v.2.0.0 (xx-12-2026)
+- [x] index.html
+- [x] index.css
+- [x] api.js
+- [x] update.js
+- [x] event-1.html
+- [x] api-event-1.js
+- [x] event-2.html
+- [x] api-event-2.js
+- [x] event-3.html
+- [x] api-event-3.js

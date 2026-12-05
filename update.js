@@ -5,8 +5,11 @@ let textSystem1 = document.querySelector(`#text-system1`);
 let textSystem2 = document.querySelector(`#text-system2`);
 let systemBtn = document.querySelector(`#system-button`);
 
+// global variabel
+const currentVersion = `v2.0.0`
+
 // nontification check
-const notificationIsClick = localStorage.getItem('notificationIsClick');
+const notificationIsClick = localStorage.getItem(`notificationIsClick${currentVersion}`);
 if (notificationIsClick === 'true') {
     system.classList.add(`lightbox-hilang`);
 } else {
@@ -14,14 +17,14 @@ if (notificationIsClick === 'true') {
         systemBtn.removeEventListener(`click`, reload);
         system.classList.remove(`lightbox-hilang`);
         mainTextSystem.innerHTML = `New Updates`;
-        textSystem1.innerHTML = `v1.0.0`;
+        textSystem1.innerHTML = `${currentVersion}`;
         textSystem1.style.fontFamily = `montserrat-regular`;
-        textSystem2.innerHTML = `Penambahan sistem pemberitahuan, thumbnail event, dan tata letak desktop baru dan perbaikan bug tampilan.`;
+        textSystem2.innerHTML = `Perbaikan sistem infinite scroll, render data, dan optimalisasi peformance. <br>Maaf selama ini scrollnya nyebelin :)`;
         systemBtn.innerHTML = `Ok`;
     }, 1000);
 
     systemBtn.addEventListener(`click`, (e) => {
-        const localStorageNotif = localStorage.setItem('notificationIsClick', 'true');
+        const localStorageNotif = localStorage.setItem(`notificationIsClick${currentVersion}`, 'true');
 
         systemBtn.addEventListener(`click`, reload);
 
