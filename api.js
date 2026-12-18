@@ -84,6 +84,11 @@ function renderKeGrid(data) {
 
 // -----------------------------------------------------------------------------------------
 
+let system = document.querySelector(`.system`);
+let mainTextSystem = document.querySelector(`#main-text-system`);
+let textSystem1 = document.querySelector(`#text-system1`);
+let textSystem2 = document.querySelector(`#text-system2`);
+
 // awal load
 function muatData(page) {
     if (sedangLoad) return;
@@ -127,6 +132,12 @@ function muatData(page) {
         // jika tidak ada di local storage, maka ambil data dari API
         const script = document.createElement('script');
         script.src = `${apiURL}?page=${page}`;
+        script.onerror = () => {
+            system.classList.remove(`lightbox-hilang`);
+            mainTextSystem.innerHTML = `Koneksi Internet Anda Terputus`;
+            textSystem1.innerHTML = `Pastikan WiFi atau data seluler Anda aktif.`;
+            textSystem2.innerHTML = `Eror code: Offline`;
+        };
         document.body.appendChild(script);
     }
 }

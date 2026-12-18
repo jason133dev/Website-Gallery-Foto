@@ -204,7 +204,7 @@ document.addEventListener(`click`, (e) => {
 });
 
 // systemBtn
-const reload = (e) => {
+const reload = () => {
     location.reload();
 };
 systemBtn.addEventListener(`click`, reload);

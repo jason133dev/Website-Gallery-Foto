@@ -151,7 +151,7 @@
 ## v.1.0.0 (06-10-2026)
 - [x] Bug lenis
 
-## v.2.0.0 (xx-12-2026)
+## v.2.0.0 (05-12-2026)
 - [x] index.html
 - [x] index.css
 - [x] api.js
@@ -162,3 +162,8 @@
 - [x] api-event-2.js
 - [x] event-3.html
 - [x] api-event-3.js
+
+## v.2.1.0 (18-12-2026)
+- [x] optimalisasi tampilan
+- [x] offline checker saat muat data
+- [x] optimalisasi bandwidth

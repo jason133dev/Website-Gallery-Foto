@@ -5,6 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gallery Osis</title>
+    <link rel="preload" href="Asset/font/PerfectlyNineties-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="Asset/font/PerfectlyNineties-RegularItalic.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="Asset/font/PerfectlyNineties-BoldItalic.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="Asset/font/Montserrat-Regular.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="Asset/font/Montserrat-Thin.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="Asset/font/Montserrat-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="Asset/font/Montserrat-Bold.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="preload" href="Asset/logo osis.webp" as="image" type="image/webp">
     <link rel="icon" href="Asset/logo osis.webp">
     <link rel="stylesheet" href="index.css">
     <link rel="preconnect" href="https://lh3.googleusercontent.com">
@@ -23,7 +31,7 @@
     <!-- download-notif -->
     <div class="download-notif lightbox-hilang">
         <img id="icon-download-notif" src="Asset/info.png">
-        <p id="notif">Mengunduh gambar kualitas tinggi. Proses ini membutuhkan beberapa saat...</p>
+        <p id="notif">Mengunduh gambar kualitas tinggi...</p>
     </div>
 
     <!-- download-defender -->
@@ -55,7 +63,7 @@
         <div class="navbar" fetchpriority="high">
             <!-- logo -->
             <div class="container-logo bagi">
-                <img class="logo-osis" id="logo" src="Asset/logo osis.webp">
+                <img class="logo-osis" id="logo" src="Asset/logo osis.webp" fetchpriority="high">
             </div>
 
             <!-- nama -->
@@ -64,9 +72,9 @@
 
             <!-- list -->
             <ul class="list bagi">
-                <li class="link muncul" id="list1">HOME</li>
-                <li class="link muncul" id="list2">EVENTS</li>
-                <li class="link muncul" id="list3">RECENT</li>
+                <li class="link muncul" id="list1">Home</li>
+                <li class="link muncul" id="list2">Events</li>
+                <li class="link muncul" id="list3">Recent</li>
             </ul>
 
             <!-- hamburger -->
@@ -95,8 +103,8 @@
 
             <button class="hilang" id="hero-button">See Collection</button>
 
-            <video autoplay muted loop playsinline id="hero-video" preload="metadata" poster="Asset/DG V1.png" aria-hidden="true">
-                <source src="Asset/DG V1.webm" type="video/mp4">
+            <video autoplay muted loop playsinline id="hero-video" preload="metadata" poster="Asset/poster.webp" aria-hidden="true">
+                <source src="Asset/DG-V1-720.webm" type="video/mp4">
             </video>
         </div>
 
@@ -213,7 +221,7 @@
     <!-- script -->
     <script type="module" src="update.js"></script>
     <script src="index.js"></script>
-    <script src="api.js"></script>
+    <script type="module" src="api.js"></script>
 
     <!-- smooth scroll -->
     <script type="module" src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>

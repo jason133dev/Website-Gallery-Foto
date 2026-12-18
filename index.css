@@ -1,36 +1,43 @@
 @font-face {
     font-family: montserrat-regular;
     src: url(Asset/font/Montserrat-Regular.ttf);
+    font-display: block;
 }
 
 @font-face {
     font-family: montserrat-semibold;
     src: url(Asset/font/Montserrat-SemiBold.ttf);
+    font-display: block;
 }
 
 @font-face {
     font-family: montserrat-bold;
     src: url(Asset/font/Montserrat-Bold.ttf);
+    font-display: block;
 }
 
 @font-face {
     font-family: montserrat-thin;
     src: url(Asset/font/Montserrat-Thin.ttf);
+    font-display: block;
 }
 
 @font-face {
     font-family: perfectlynineties-regular;
     src: url(Asset/font/PerfectlyNineties-Regular.ttf);
+    font-display: block;
 }
 
 @font-face {
     font-family: perfectlynineties-regular-italic;
     src: url(Asset/font/PerfectlyNineties-RegularItalic.ttf);
+    font-display: block;
 }
 
 @font-face {
     font-family: perfectlynineties-bold-italic;
     src: url(Asset/font/PerfectlyNineties-BoldItalic.ttf);
+    font-display: block;
 }
 
 :root {
@@ -78,12 +85,13 @@ body {
     align-items: center;
     flex-direction: column;
     position: fixed;
-    width: 100dvw;
+    width: 100svw;
     height: 100dvh;
     background-color: rgba(33, 33, 33, 0.427);
     backdrop-filter: blur(10px);
     z-index: 2500;
     transition: opacity .3s ease-in-out;
+    touch-action: none;
 }
 
 #main-text-system {
@@ -140,7 +148,7 @@ body {
     justify-content: center;
     align-items: center;
     position: fixed;
-    top: 5dvh;
+    top: 5svh;
     left: 0;
     right: 0;
     margin: auto;
@@ -159,11 +167,9 @@ body {
 }
 
 #notif {
-    padding: 1rem;
-    padding-left: 0;
-    font-size: clamp(0.6rem, 1cqw, 1.2rem);
-    color: var(--background-color2);
-    white-space: nowarp;
+    padding: 1rem 1rem 1rem 0;
+    font-size: clamp(0.7rem, 3vw, .8rem);
+    white-space: nowrap;
 }
 
 /* download defender */
@@ -173,6 +179,7 @@ body {
     height: 100dvh;
     z-index: 2000;
     pointer-events: none;
+    touch-action: none;
 }
 
 /* sidebarbox */
@@ -187,6 +194,7 @@ body {
     backdrop-filter: blur(10px);
     z-index: 999;
     transition: opacity .3s ease-in-out;
+    touch-action: none;
 }
 
 /* lightbox */
@@ -201,6 +209,7 @@ body {
     backdrop-filter: blur(10px);
     z-index: 999;
     transition: opacity .3s ease-in-out;
+    touch-action: pinch-zoom;
 }
 
 .lightbox-hilang {
@@ -236,8 +245,8 @@ body {
 
 .gambar-muncul {
     display: block;
-    max-width: 900px;
-    max-height: 500px;
+    max-width: 80svw;
+    max-height: 80svh;
     object-fit: contain;
     will-change: src;
 }
@@ -380,6 +389,7 @@ body {
     z-index: 1500;
     translate: 1000px;
     transition: translate 1s ease;
+    touch-action: none;
 }
 
 #close {
@@ -434,7 +444,7 @@ body {
     align-items: center;
     flex-direction: column;
     text-align: center;
-    height: 110dvh;
+    height: 110svh;
     position: relative;
     overflow: hidden;
 }
@@ -471,6 +481,7 @@ body {
 }
 
 #hero-button {
+    font-family: montserrat-regular;
     padding: 13.574px 27.320px;
     font-size: clamp(0.6rem, 1cqw, 1.2rem);
     margin: 1rem 0;
@@ -681,7 +692,7 @@ body {
     padding: 10px;
     width: 100%;
     height: max-content;
-    min-height: 90dvh;
+    min-height: 90svh;
 }
 
 .column {
@@ -802,27 +813,14 @@ body {
         height: fit-content;
     }
 
-    #notif {
-        padding: 1rem;
-        padding-left: 0;
-        font-size: clamp(0.6rem, 1cqw, 1.2rem);
-        color: var(--background-color2);
-        white-space: nowrap;
-    }
-
     #icon-download-notif {
         padding-left: .75rem;
         padding-right: .15rem;
-        width: 30px;
+        width: 28px;
     }
 
     #hero-video {
         width: 220svw;
-    }
-
-    .gambar-muncul {
-        max-width: 400px;
-        max-width: 400px;
     }
 
     .sidebar {
@@ -834,7 +832,7 @@ body {
     }
 
     .hero {
-        height: 80dvh;
+        height: 80svh;
     }
 
     .koleksi-img {
@@ -894,16 +892,8 @@ body {
 
 @media(320px <=width < 425px) {
     .download-notif {
-        width: 80dvw;
+        width: 60%;
         height: fit-content;
-    }
-
-    #notif {
-        padding: 1rem;
-        padding-left: 0;
-        font-size: clamp(0.4rem, 1cqw, 1.2rem);
-        color: var(--background-color2);
-        white-space: nowrap;
     }
 
     #icon-download-notif {
@@ -937,11 +927,6 @@ body {
     .navbar h1 {
         font-size: 15px;
         overflow: hidden;
-    }
-
-    .gambar-muncul {
-        max-width: 300px;
-        max-height: 400px;
     }
 
     #hero-button {

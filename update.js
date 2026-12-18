@@ -6,7 +6,7 @@ let textSystem2 = document.querySelector(`#text-system2`);
 let systemBtn = document.querySelector(`#system-button`);
 
 // global variabel
-const currentVersion = `v2.0.0`
+const currentVersion = `v2.1.0`
 
 // nontification check
 const notificationIsClick = localStorage.getItem(`notificationIsClick${currentVersion}`);
@@ -19,7 +19,7 @@ if (notificationIsClick === 'true') {
         mainTextSystem.innerHTML = `New Updates`;
         textSystem1.innerHTML = `${currentVersion}`;
         textSystem1.style.fontFamily = `montserrat-regular`;
-        textSystem2.innerHTML = `Perbaikan sistem infinite scroll, render data, dan optimalisasi peformance. <br>Maaf selama ini scrollnya nyebelin :)`;
+        textSystem2.innerHTML = `Pembaharuan sistem tampilan, pengecekan offline, dan sistem penghematan kuota`;
         systemBtn.innerHTML = `Ok`;
     }, 1000);
 
