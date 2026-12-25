@@ -18,11 +18,14 @@ function renderKeGrid(data) {
 
     data.forEach((item, index) => {
         const priority = index < 3 ? 'high' : 'low';
+        const loading = index < 3 ? 'eager' : 'lazy';
 
         let htmlMarkup = `
             <div class="koleksi-img">
                 <img src="${item.url}" 
                      alt="${item.judul}" 
+                     loading="${loading}"
+                     decoding="async"
                      fetchpriority="${priority}"
                      data-judul="${item.judul}"
                      data-tanggal="${item.tanggal}" 
@@ -57,73 +60,143 @@ let mainTextSystem = document.querySelector(`#main-text-system`);
 let textSystem1 = document.querySelector(`#text-system1`);
 let textSystem2 = document.querySelector(`#text-system2`);
 
-function muatData(page) {
+// -----------------------------------------------------------------------------------------
+
+const createTransaction = (db, object, mode) => {
+    const transaction = db.transaction(object, mode);
+    const store = transaction.objectStore(object);
+
+    transaction.onerror = (e) => {
+        console.log(e.target.error);
+    };
+
+    return store;
+};
+
+// -----------------------------------------------------------------------------------------
+
+import database from './indexdDB.js';
+
+const putGalleryDB = async (page, responseApi) => {
+    try {
+        const db = await database.galleryDB();
+        const store = createTransaction(db, "dataGalleryCacheEvent1", "readwrite");
+
+        store.put({
+            page: page,
+            dataGabungan: responseApi
+        });
+    } catch (error) {
+        throw error;
+    }
+};
+
+const getGalleryDB = async (page) => {
+    try {
+        const db = await database.galleryDB();
+        const store = createTransaction(db, "dataGalleryCacheEvent1", "readonly");
+
+        return new Promise((resolve, reject) => {
+            const req = store.get(page);
+
+            req.onsuccess = (e) => {
+                resolve(e.target.result);
+            };
+
+            req.onerror = (e) => {
+                reject(e.target.error);
+            };
+        });
+    } catch (error) {
+        throw error;
+    }
+};
+
+const deleteGalleryDB = async (page) => {
+    try {
+        const db = await database.galleryDB();
+        const store = createTransaction(db, "dataGalleryCacheEvent1", "readwrite");
+
+        store.delete(page);
+    } catch (error) {
+        throw error;
+    }
+};
+
+// -----------------------------------------------------------------------------------------
+
+const muatData = async (page) => {
     if (sedangLoad) return;
     sedangLoad = true;
 
-    // local storage
-    let dataLocalApi = localStorage.getItem(`page-${page}-event-1`);
+    try {
+        const cache = await getGalleryDB(page);
 
-    if (dataLocalApi) {
-        // ambil data yang sudah disimpan dengan key
-        let konversiData = JSON.parse(dataLocalApi);
+        if (cache) {
+            const data = cache.dataGabungan;
+            if (Date.now() < data.timer) {
+                totalHalaman = data.dataApi.totalHalaman;
 
-        // cek sudah lewat 24 jam atau belum
-        if (Date.now() < konversiData.timer) {
-            // ambil data total halaman dari data yang sudah disimpan
-            totalHalaman = konversiData.dataApi.totalHalaman;
+                renderKeGrid(data.dataApi.data);
+                sedangLoad = false;
 
-            renderKeGrid(konversiData.dataApi.data);
-            sedangLoad = false;
+                main2.innerHTML = `${data.dataApi.jumlahPhoto} Photo`;
 
-            main2.innerHTML = `${konversiData.dataApi.jumlahPhoto} Photo`;
-
-            // ditulis ulang lagi karena if yang di window.panggilData bersifat local
-            if (halamanSekarang < totalHalaman) {
-                sentinels.forEach((item) => {
-                    observer.observe(item);
-                });
+                if (halamanSekarang < totalHalaman) {
+                    sentinels.forEach((item) => {
+                        observer.observe(item);
+                    });
+                } else {
+                    sentinels.forEach((item) => {
+                        observer.unobserve(item);
+                    });
+                }
             } else {
-                sentinels.forEach((item) => {
-                    observer.unobserve(item);
-                });
+                await deleteGalleryDB(page);
+
+                const script = document.createElement('script');
+                script.src = `${apiURL}?page=${page}&kategori=mpls`;
+                script.onerror = () => {
+                    system.classList.remove(`lightbox-hilang`);
+                    mainTextSystem.innerHTML = `Koneksi Internet Anda Terputus`;
+                    textSystem1.innerHTML = `Pastikan WiFi atau data seluler Anda aktif.`;
+                    textSystem2.innerHTML = `Eror code: Offline`;
+                    sedangLoad = false;
+                };
+                document.body.appendChild(script);
             }
         } else {
-            // reset jika sudah lebih dari 24 jam
-            localStorage.removeItem(`page-${page}-event-1`);
-
-            // panggil yang baru karena sudah lewat 24 jam
             const script = document.createElement('script');
             script.src = `${apiURL}?page=${page}&kategori=mpls`;
+            script.onerror = () => {
+                system.classList.remove(`lightbox-hilang`);
+                mainTextSystem.innerHTML = `Koneksi Internet Anda Terputus`;
+                textSystem1.innerHTML = `Pastikan WiFi atau data seluler Anda aktif.`;
+                textSystem2.innerHTML = `Eror code: Offline`;
+                sedangLoad = false;
+            };
             document.body.appendChild(script);
         }
-    } else {
-       // jika tidak ada di local storage, maka ambil data dari API
-        const script = document.createElement('script');
-        script.src = `${apiURL}?page=${page}&kategori=mpls`;
-        script.onerror = () => {
-            system.classList.remove(`lightbox-hilang`);
-            mainTextSystem.innerHTML = `Koneksi Internet Anda Terputus`;
-            textSystem1.innerHTML = `Pastikan WiFi atau data seluler Anda aktif.`;
-            textSystem2.innerHTML = `Eror code: Offline`;
-        };
-        document.body.appendChild(script);
+    } catch (error) {
+        console.log(error);
+        sedangLoad = false;
     }
-}
+};
 
-window.panggilData = (response) => {
+window.panggilData = (responseApi) => {
     try {
-        totalHalaman = response.totalHalaman;
+        totalHalaman = responseApi.totalHalaman;
 
         let dataGabungan = {
             timer: Date.now() + timer24Jam,
-            dataApi: response
+            dataApi: responseApi
         };
-        localStorage.setItem(`page-${halamanSekarang}-event-1`, JSON.stringify(dataGabungan));
+        renderKeGrid(responseApi.data);
+        main2.innerHTML = `${responseApi.jumlahPhoto} Photo`;
 
-        renderKeGrid(response.data);
+        putGalleryDB(halamanSekarang, dataGabungan);
+
         sedangLoad = false;
-        main2.innerHTML = `${response.jumlahPhoto} Photo`;
 
         if (halamanSekarang < totalHalaman) {
             sentinels.forEach((item) => {

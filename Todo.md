@@ -167,3 +167,7 @@
 - [x] optimalisasi tampilan
 - [x] offline checker saat muat data
 - [x] optimalisasi bandwidth
+
+## v.3.0.0 (25-12-2026)
+- [x] pergantian sistem penyimpanan data API ke indexedDB
+- [x] optimalisasi bandwidth
